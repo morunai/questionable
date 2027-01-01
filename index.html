@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Questionable</title>
+<meta name="description" content="Taking stupid questions unnecessarily seriously.">
+<link rel="canonical" href="https://questionable.morunai.com/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Questionable"><meta property="og:title" content="Questionable"><meta property="og:description" content="Taking stupid questions unnecessarily seriously."><meta property="og:url" content="https://questionable.morunai.com/"><meta property="og:image" content="https://questionable.morunai.com/assets/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0a1a"><link rel="icon" href="assets/icon.svg">
+<style>
+@font-face{font-family:Phudu;font-weight:300 900;font-display:swap;src:url(assets/phudu.woff) format('woff')}
+*{box-sizing:border-box}
+html{background:#0b0a1a;color-scheme:dark;overflow-x:clip}
+body{margin:0;color:#fff;font:400 17px/1.55 "SF Pro Display",-apple-system,system-ui,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:-1;background:linear-gradient(#2a2a45,#16145a 45%,#3a1030 80%,#7a2a22)}
+a{color:inherit}
+:focus-visible{outline:2px solid #fff;outline-offset:5px;border-radius:12px}
+h1,h2{margin:0;font-family:Phudu,sans-serif;font-weight:800;text-transform:uppercase}
+header,main,footer{width:min(1320px,100% - 2*clamp(18px,4vw,56px));margin-inline:auto}
+header{min-height:min(74svh,760px);display:flex;flex-direction:column;justify-content:center;padding-top:40px}
+h1{font-size:clamp(52px,14.6vw,214px);line-height:.95;letter-spacing:-.015em;margin-left:-.03em}
+header p{font-size:clamp(20px,2.5vw,34px);line-height:1.3;letter-spacing:-.015em;margin:22px 0 0;max-width:24ch;color:#eceaf4}
+.issue{position:relative;display:grid;grid-template-columns:150px 1fr;gap:12px 32px;padding:38px 0 42px;border-top:1px solid #ffffff47;text-decoration:none}
+.no{font-size:17px;color:#d8d4e6;padding-top:9px}
+h2{font-size:clamp(32px,5vw,68px);line-height:1.08;text-wrap:balance;transition:color .2s}
+a.issue:hover h2{color:#ffab8c}
+.issue p{margin:16px 0 0;max-width:58ch;color:#e0dcea}
+dl{display:flex;flex-wrap:wrap;gap:18px 52px;margin:30px 0 0}
+dt{font-size:15px;color:#d6d2e2}dd{margin:2px 0 0;font-size:27px;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.next h2{font-size:clamp(24px,2.8vw,38px);color:#d3cfe3}
+footer{display:flex;flex-wrap:wrap;gap:10px 30px;padding:30px 0 46px;border-top:1px solid #ffffff47;font-size:15px;color:#eceaf4}
+footer span{margin-right:auto}
+@media(max-width:700px){.issue{grid-template-columns:1fr;padding:28px 0 34px}.no{padding:0}header{min-height:62svh}dl{gap:18px 34px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas aria-hidden="true"></canvas>
+<header><h1>Questionable</h1><p>Taking stupid questions unnecessarily seriously.</p></header>
+<main>
+  <a class="issue" href="how-much-ai-can-100-burn/">
+    <span class="no">No. 01</span>
+    <div>
+      <h2>I accidentally consumed $7,315 worth of AI</h2>
+      <p>A deeply unnecessary investigation into subscription economics, token consumption, and the financial implications of letting Tuấn cook.</p>
+      <dl><div><dt>Tokens processed</dt><dd>14.2B</dd></div><div><dt>Sessions</dt><dd>596</dd></div><div><dt>Photos transferred</dt><dd>0</dd></div><div><dt>Financial consequences</dt><dd>Mostly hypothetical.</dd></div></dl>
+    </div>
+  </a>
+  <div class="issue next"><span class="no">No. 02</span><h2>Collecting questionable data</h2></div>
+</main>
+<footer><span>Sample size: one Tuấn.</span><a href="vi/100-do-dot-bao-nhieu-ai/" lang="vi" hreflang="vi">Số 01 bản tiếng Việt</a><a href="https://morunai.com">morunai.com</a><a href="https://github.com/morunai/questionable">Source</a></footer>
+<script>
+const FRAG = `precision highp float;
+uniform vec2 R;uniform float T,H,S,C;
+float h1(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y);}
+float fb(vec2 p){return ns(p)*.55+ns(p*2.03+7.1)*.29+ns(p*4.1+3.7)*.16;}
+void main(){
+  vec2 u=gl_FragCoord.xy/R,px=u*vec2(C*R.x/R.y,C);float v=0.;
+  float n=fb(px*.0062+vec2(S,-T*.16)+.9*fb(px*.004+vec2(T*.05,S-T*.1)));
+
+    float wide=C*R.x/R.y,N=max(5.,floor(wide/118.)),c=floor(u.x*N),f=fract(u.x*N),fl=smoothstep(.13,0.,H);
+    float gx=mix(u.x,(c+.5+(f-.5)*.45)/N,fl),far=abs(gx-.5)*2.;
+    vec2 w=vec2(fb(vec2(gx*2.1+S,u.y*1.5-T*.035)),fb(vec2(gx*1.7-T*.03,u.y*1.9+4.)))-.5;
+    float x=gx+w.x*.55,y=(u.y+w.y*.34-.10*far*far)/(1.+.45*H);
+    vec3 hi=mix(vec3(.17,.17,.33),vec3(.47,.43,.48),smoothstep(.25,1.05,x)),md=mix(vec3(.085,.085,.40),vec3(.17,.16,.56),smoothstep(.2,.9,far+w.x));
+    vec3 o=mix(vec3(.50,.16,.14),vec3(.25,.065,.18),smoothstep(-.03,.15,y));o=mix(o,md,smoothstep(.13,.42,y));o=mix(o,hi,smoothstep(.50,1.02,y));
+    vec2 q=vec2(px.x*.0050,px.y*.0026-T*.20);float a=fb(q+1.4*(vec2(fb(q*1.3),fb(q*1.1+5.2))-.5));
+    float lick=smoothstep(.17+.10*H+.16*far*far+.26*(a-.4),-.06,u.y);o+=vec3(.34,.13,.07)*lick*(.15+a);
+    o*=mix(1.,.66,(1.-far*far)*smoothstep(.05,.45,u.y))*(1.+fl*(.16*(f-.5)-.10*smoothstep(.96,1.,f)));
+    gl_FragColor=vec4(o+(h1(gl_FragCoord.xy+fract(T)*61.)-.5)*.026,1.);return;
+}`;
+const cv = document.querySelector('canvas'), gl = cv.getContext('webgl', { antialias: false }), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (gl) {
+  const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(o)); return o; };
+  const p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}')); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, FRAG)); gl.linkProgram(p); gl.useProgram(p);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const a = gl.getAttribLocation(p, 'a'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
+  const u = k => gl.getUniformLocation(p, k), R = u('R'), T = u('T'), H = u('H'), S = u('S'), C = u('C');
+  let raf = 0, last = 0;
+  const draw = now => {
+    raf = 0;
+    if (now - last > 30) {
+      last = now; const w = innerWidth, h = innerHeight, k = Math.min(640 / w, 480 / h, .75), rw = Math.round(w * k), rh = Math.round(h * k);
+      if (cv.width !== rw || cv.height !== rh) { cv.width = rw; cv.height = rh; gl.viewport(0, 0, rw, rh); }
+      gl.uniform2f(R, rw, rh); gl.uniform1f(C, h); gl.uniform1f(T, still ? 4 : now / 1000 % 3600); gl.uniform1f(H, 0); gl.uniform1f(S, .2); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    }
+    if (!still && !document.hidden) raf = requestAnimationFrame(draw);
+  };
+  const wake = () => { if (!raf) raf = requestAnimationFrame(draw); };
+  addEventListener('visibilitychange', wake); addEventListener('resize', () => { last = 0; wake(); }); wake();
+}
+</script>
+</body>
+</html>
